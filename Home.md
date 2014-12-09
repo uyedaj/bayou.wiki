@@ -5,3 +5,5 @@ Tutorials:
 Basic usage 
 
 [ffancova](ffancova)
+
+[Adding customized models](custommodels)
