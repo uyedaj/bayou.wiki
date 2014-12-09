@@ -1,1 +1,1 @@
-Custom models in `bayou`
+## Custom models in _bayou_
