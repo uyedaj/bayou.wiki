@@ -405,17 +405,6 @@ plot(c(0, nrow(sig2post)),c(min(sig2post)-1, max(sig2post)+1), type="n", xlab="m
 lapply(1:ncol(sig2post), function(x) lines(1:nrow(sig2post), sig2post[,x], col=x+1))
 ```
 
-```
-## [[1]]
-## NULL
-## 
-## [[2]]
-## NULL
-## 
-## [[3]]
-## NULL
-```
-
 ```r
 abline(h=parsT$sig2, col=1+(1:ncol(sig2post)))
 ```
