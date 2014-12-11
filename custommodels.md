@@ -52,7 +52,7 @@ dd <- setNames(d1[,3], d1[,1])
 phenogram(pars2simmap(parsT, tt)$tree, dd)
 ```
 
-![plot of chunk unnamed-chunk-4](figure/unnamed-chunk-4.png) 
+![plot of chunk unnamed-chunk-4](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/custommodels-fig1.png) 
 
 # Create a likelihood function (the hard part):
 Now that the data are simulated, we can input the appropriate model. First, we need to define a likelihood. 
@@ -152,7 +152,7 @@ prior <- make.prior(tt, plot.prior = TRUE, dists=list(dalpha="dhalfcauchy", dsig
 ## Warning: closing unused connection 5 (/tmp/Rtmp0O6Irr/QFDOXVIZST/oumvtest.sb)
 ```
 
-![plot of chunk unnamed-chunk-8](figure/unnamed-chunk-8.png) 
+![plot of chunk unnamed-chunk-8](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/custommodels-fig2.png) 
 
 ```r
 prior(pars, cache) # Test the prior function.
@@ -288,7 +288,7 @@ summary(chain)
 plotSimmap.mcmc(tr$tree, chain, burnin=0)
 ```
 
-![plot of chunk unnamed-chunk-13](figure/unnamed-chunk-13.png) 
+![plot of chunk unnamed-chunk-13](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/custommodels-fig3.png) 
 
 Doesn't look very good so far...whether or not it ever gets the right answer and converges is beyond the scope here,
 One problem is that OUwie.fixed is pretty slow, so speeding up this function is probably necessary to really give this 
@@ -313,7 +313,7 @@ prior.fixed <- make.prior(tt, plot.prior = TRUE, dists=list(dalpha="dhalfcauchy"
                           fixed=fixed.hypothesis)
 ```
 
-![plot of chunk unnamed-chunk-14](figure/unnamed-chunk-141.png) 
+![plot of chunk unnamed-chunk-14](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/custommodels-fig4.png) 
 
 ```r
 mymcmc.fixed <- bayou.makeMCMC(tt, dd, SE=0, model=model.OUMVFixed, prior=prior.fixed, startpar=startpar.fixed, 
@@ -459,7 +459,7 @@ lapply(1:ncol(sig2post), function(x) lines(1:nrow(sig2post), sig2post[,x], col=x
 abline(h=parsT$sig2, col=1+(1:ncol(sig2post)))
 ```
 
-![plot of chunk unnamed-chunk-14](figure/unnamed-chunk-142.png) 
+![plot of chunk unnamed-chunk-14](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/custommodels-fig5.png) 
 
 This seems pretty reasonable, given that the trees are pretty small. 
 
