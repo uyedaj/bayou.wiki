@@ -34,14 +34,7 @@ tt <- reorder(tt, "postorder")
 # Rescale the tree to unit height
 tt$edge.length <- tt$edge.length/max(branching.times(tt))
 # Assign clades to regimes:
-```
-
-```r
 parsT <- identifyBranches(tt, length(sig2)-1, fixed.loc=FALSE) # Select some clades, pick some meaty ones
-```
-
-
-```r
 parsT$ntheta <- 3; parsT$k <- 2; parsT$t2 <- 2:3; parsT$loc <- c(0,0) # Specify necessary parameters
 parsT$sig2 <- sig2; parsT$theta <- theta; parsT$alpha <- alpha # Input known parameters
 regs <- bayou:::.tipregime(parsT, tt) # Determine which regime each tip is in
