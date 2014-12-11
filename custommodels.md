@@ -136,14 +136,6 @@ prior <- make.prior(tt, plot.prior = TRUE, dists=list(dalpha="dhalfcauchy", dsig
                             model="custom")
 ```
 
-```
-## Warning: closing unused connection 9 (/tmp/Rtmp0O6Irr/QFDOXVIZST/oumvtest.rjpars)
-## Warning: closing unused connection 8 (/tmp/Rtmp0O6Irr/QFDOXVIZST/oumvtest.pars)
-## Warning: closing unused connection 7 (/tmp/Rtmp0O6Irr/QFDOXVIZST/oumvtest.t2)
-## Warning: closing unused connection 6 (/tmp/Rtmp0O6Irr/QFDOXVIZST/oumvtest.loc)
-## Warning: closing unused connection 5 (/tmp/Rtmp0O6Irr/QFDOXVIZST/oumvtest.sb)
-```
-
 ![plot of chunk unnamed-chunk-8](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/custommodels-fig2.png) 
 
 ```r
@@ -159,10 +151,6 @@ how to simulate for arbitrary models. We'll just use the values we've been using
 
 ```r
 testmcmc <- bayou.makeMCMC(tt, dd, model=model.OUMV, prior=prior, startpar=pars, new.dir=TRUE, outname="oumvtest", plot.freq=NULL, ticker.freq=10000, samp = 20)
-```
-
-```
-## Warning: '/tmp/Rtmp0O6Irr/GKQNFWMLTP' already exists
 ```
 
 Let's run for 1000 generations just to test it out.  
@@ -222,10 +210,6 @@ Let's remake and see if it works.
 
 ```r
 mymcmc <- bayou.makeMCMC(tt, dd, SE=0, model=model.OUMV, prior=prior, startpar=pars, new.dir=TRUE, outname="oumvtest", plot.freq=NULL, ticker.freq=100, samp = 20)
-```
-
-```
-## Warning: '/tmp/Rtmp0O6Irr/QFDOXVIZST' already exists
 ```
 
 Run it again.  
@@ -313,14 +297,6 @@ mymcmc.fixed <- bayou.makeMCMC(tt, dd, SE=0, model=model.OUMVFixed, prior=prior.
 
 
 mymcmc.fixed$run(10000)
-```
-
-```
-## Warning: closing unused connection 9 (/tmp/Rtmp0O6Irr/QFDOXVIZST/oumvtest.rjpars)
-## Warning: closing unused connection 8 (/tmp/Rtmp0O6Irr/QFDOXVIZST/oumvtest.pars)
-## Warning: closing unused connection 7 (/tmp/Rtmp0O6Irr/QFDOXVIZST/oumvtest.t2)
-## Warning: closing unused connection 6 (/tmp/Rtmp0O6Irr/QFDOXVIZST/oumvtest.loc)
-## Warning: closing unused connection 5 (/tmp/Rtmp0O6Irr/QFDOXVIZST/oumvtest.sb)
 ```
 
 ```
