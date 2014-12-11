@@ -104,22 +104,14 @@ ouwie.lik(parsT, cache, dd)
 Now we need to define a model object for _bayou_ so it knows how to treat the model. It is specified by providing a 
 list of the following items:
 
-     moves - A list of the names of the move functions to use. These may be custom functions as well.
-
-     control.weights - A list giving the relative frequency of each move type
-
-     D - A list giving the tuning weights supplied to each move. NOTE: for the tuning of K, you need to provide a tuning parameter for 
-           each of the rjpars!
-
-     parorder - A vector giving the order in which the parameters should be returned (arbitrary preference)
-
-     rjpars - A vector of the parameter names which will be split at each point in the phylogeny
-
-     shiftpars - A vector of the parameters governing the shift locations (this probably should not ever change as of now)
-
-     monitor.fn - A printing function to summarize the pars vector (optional)
-
-     lik.fn - The likelihood function
+moves - A list of the names of the move functions to use. These may be custom functions as well.
+control.weights - A list giving the relative frequency of each move type
+D - A list giving the tuning weights supplied to each move. NOTE: for the tuning of K, you need to provide a tuning parameter for each of the rjpars!
+parorder - A vector giving the order in which the parameters should be returned (arbitrary preference)
+rjpars - A vector of the parameter names which will be split at each point in the phylogeny
+shiftpars - A vector of the parameters governing the shift locations (this probably should not ever change as of now)
+monitor.fn - A printing function to summarize the pars vector (optional)
+lik.fn - The likelihood function
 
 Defining a monitor function is a little tricky right now, we'll get to it later, for now, we'll just make sure the MCMC doesn't print anything.
 
