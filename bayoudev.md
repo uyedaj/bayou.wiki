@@ -61,7 +61,7 @@ dat <- dataSim(true.pars, model = "OU", tree, SE=0)$dat
 ## [1] "Using mapped regimes from parameter list"
 ```
 
-![plot of chunk unnamed-chunk-5](figure/unnamed-chunk-5.png) 
+![plot of chunk unnamed-chunk-5](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-5.png) 
 
 ```r
 cache <- bayou:::.prepare.ou.univariate(tree, dat,SE=0, pred=pred)
@@ -85,21 +85,21 @@ plotSimmap(tr$tree, colors=tr$cols)
 ##  "black"    "red" "green3"   "blue"
 ```
 
-![plot of chunk unnamed-chunk-6](figure/unnamed-chunk-6.png) 
+![plot of chunk unnamed-chunk-6](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-6.png) 
 Phenogram:
 
 ```r
 phenogram(tr$tree, dat, colors=tr$cols)
 ```
 
-![plot of chunk unnamed-chunk-7](figure/unnamed-chunk-7.png) 
+![plot of chunk unnamed-chunk-7](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-7.png) 
 Scatterplot against predictor variables:
 
 ```r
 plot(cache$pred, dat)
 ```
 
-![plot of chunk unnamed-chunk-8](figure/unnamed-chunk-8.png) 
+![plot of chunk unnamed-chunk-8](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-8.png) 
 
 Make the prior.
 
@@ -111,7 +111,7 @@ prior <- make.prior(tree, dists=list(dalpha="dhalfcauchy", dsig2="dhalfcauchy",
                                     dtheta=list(min=0, max=15)), model="ffancova")
 ```
 
-![plot of chunk unnamed-chunk-9](figure/unnamed-chunk-9.png) 
+![plot of chunk unnamed-chunk-9](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-9.png) 
 Make sure the prior function works:
 
 ```r
@@ -129,7 +129,7 @@ First step is to create the MCMC object that will run our MCMC chain.
 mymcmc <- bayou.makeMCMC(tree, dat, pred, SE=0, model="ffancova", prior=prior, startpar=list(alpha=0.1, sig2=3, beta1=1, k=1, ntheta=2, theta=c(4,4), sb=200, loc=0, t2=2), new.dir=TRUE, ticker.freq=1000)
 ```
 
-![plot of chunk unnamed-chunk-11](figure/unnamed-chunk-11.png) 
+![plot of chunk unnamed-chunk-11](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-11.png) 
 
 To execute the MCMC, specify the number of steps in parentheses. Additional calls using the same function will restart the chain
 where the previous run left off. 
@@ -138,62 +138,62 @@ where the previous run left off.
 mymcmc$run(10000)
 ```
 
-![plot of chunk unnamed-chunk-12](figure/unnamed-chunk-121.png) ![plot of chunk unnamed-chunk-12](figure/unnamed-chunk-122.png) 
+![plot of chunk unnamed-chunk-12](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-121.png) ![plot of chunk unnamed-chunk-12](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-122.png) 
 
 ```
 ## gen     lnL     prior   alpha   beta1   sig2    k       .alpha  .beta1  birth.k D0.slid D1.slid death.k .sig2   .theta  U0.slid U1.slid U2.slid 
 ## 1000    -240.12 -40.37  0.48    0.51    0.82    3       0.43    0.16    0.01    0.92    0.50    1.00    0.37    0.56    1.00    0.50    0.08
 ```
 
-![plot of chunk unnamed-chunk-12](figure/unnamed-chunk-123.png) ![plot of chunk unnamed-chunk-12](figure/unnamed-chunk-124.png) 
+![plot of chunk unnamed-chunk-12](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-123.png) ![plot of chunk unnamed-chunk-12](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-124.png) 
 
 ```
 ## 2000    -235.21 -54.01  1.29    1.21    0.90    5       0.36    0.13    0.01    0.94    0.42    0.45    1.00    0.34    0.44    1.00    0.40    0.11
 ```
 
-![plot of chunk unnamed-chunk-12](figure/unnamed-chunk-125.png) ![plot of chunk unnamed-chunk-12](figure/unnamed-chunk-126.png) 
+![plot of chunk unnamed-chunk-12](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-125.png) ![plot of chunk unnamed-chunk-12](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-126.png) 
 
 ```
 ## 3000    -233.14 -47.39  1.05    0.92    0.96    4       0.32    0.11    0.01    0.84    0.38    0.50    0.75    0.32    0.41    1.00    0.33    0.09
 ```
 
-![plot of chunk unnamed-chunk-12](figure/unnamed-chunk-127.png) ![plot of chunk unnamed-chunk-12](figure/unnamed-chunk-128.png) 
+![plot of chunk unnamed-chunk-12](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-127.png) ![plot of chunk unnamed-chunk-12](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-128.png) 
 
 ```
 ## 4000    -234.15 -53.11  0.82    0.76    0.91    5       0.32    0.09    0.01    0.86    0.38    0.53    0.67    0.30    0.42    1.00    0.32    0.10
 ```
 
-![plot of chunk unnamed-chunk-12](figure/unnamed-chunk-129.png) ![plot of chunk unnamed-chunk-12](figure/unnamed-chunk-1210.png) 
+![plot of chunk unnamed-chunk-12](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-129.png) ![plot of chunk unnamed-chunk-12](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-1210.png) 
 
 ```
 ## 5000    -234.43 -53.10  0.79    0.79    0.96    5       0.32    0.09    0.01    0.87    0.39    0.46    0.57    0.31    0.41    1.00    0.36    0.09
 ```
 
-![plot of chunk unnamed-chunk-12](figure/unnamed-chunk-1211.png) ![plot of chunk unnamed-chunk-12](figure/unnamed-chunk-1212.png) 
+![plot of chunk unnamed-chunk-12](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-1211.png) ![plot of chunk unnamed-chunk-12](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-1212.png) 
 
 ```
 ## 6000    -231.57 -59.91  1.28    1.01    0.99    6       0.33    0.08    0.01    0.88    0.38    0.46    0.50    0.29    0.39    0.99    0.38    0.10
 ```
 
-![plot of chunk unnamed-chunk-12](figure/unnamed-chunk-1213.png) ![plot of chunk unnamed-chunk-12](figure/unnamed-chunk-1214.png) 
+![plot of chunk unnamed-chunk-12](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-1213.png) ![plot of chunk unnamed-chunk-12](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-1214.png) 
 
 ```
 ## 7000    -235.87 -47.39  0.94    1.04    0.97    4       0.33    0.08    0.01    0.89    0.39    0.42    0.50    0.30    0.37    0.99    0.35    0.10
 ```
 
-![plot of chunk unnamed-chunk-12](figure/unnamed-chunk-1215.png) ![plot of chunk unnamed-chunk-12](figure/unnamed-chunk-1216.png) 
+![plot of chunk unnamed-chunk-12](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-1215.png) ![plot of chunk unnamed-chunk-12](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-1216.png) 
 
 ```
 ## 8000    -230.95 -52.92  0.71    0.67    0.99    5       0.33    0.07    0.01    0.90    0.41    0.42    0.44    0.30    0.34    0.99    0.33    0.09
 ```
 
-![plot of chunk unnamed-chunk-12](figure/unnamed-chunk-1217.png) ![plot of chunk unnamed-chunk-12](figure/unnamed-chunk-1218.png) 
+![plot of chunk unnamed-chunk-12](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-1217.png) ![plot of chunk unnamed-chunk-12](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-1218.png) 
 
 ```
 ## 9000    -235.20 -61.70  2.35    1.98    1.04    6       0.34    0.07    0.01    0.90    0.41    0.43    0.44    0.30    0.34    0.99    0.34    0.09
 ```
 
-![plot of chunk unnamed-chunk-12](figure/unnamed-chunk-1219.png) ![plot of chunk unnamed-chunk-12](figure/unnamed-chunk-1220.png) 
+![plot of chunk unnamed-chunk-12](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-1219.png) ![plot of chunk unnamed-chunk-12](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-1220.png) 
 
 ```
 ## 10000   -239.27 -47.39  0.91    1.06    1.02    4       0.34    0.06    0.01    0.91    0.44    0.43    0.44    0.30    0.35    0.99    0.35    0.09
@@ -247,14 +247,14 @@ of the data.
 phenogram.density(tree, dat, chain=chain, burnin=0.3, pp.cutoff=0.3)
 ```
 
-![plot of chunk unnamed-chunk-15](figure/unnamed-chunk-15.png) 
+![plot of chunk unnamed-chunk-15](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-15.png) 
 Check the chain for convergence.
 
 ```r
 plot(chain)
 ```
 
-![plot of chunk unnamed-chunk-16](figure/unnamed-chunk-161.png) ![plot of chunk unnamed-chunk-16](figure/unnamed-chunk-162.png) 
+![plot of chunk unnamed-chunk-16](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-161.png) ![plot of chunk unnamed-chunk-16](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-162.png) 
 
 This is ugly code that I should have a function for, but it generates the median estimates of the parameters from the posterior
 distribution, as well as shift locations for all shifts that are in more than half of the posterior samples.
@@ -296,4 +296,7 @@ for(i in 1:est.pars$ntheta){
 }
 ```
 
-![plot of chunk unnamed-chunk-20](figure/unnamed-chunk-20.png) 
+![plot of chunk unnamed-chunk-20](https://raw.githubusercontent.com/uyedaj/bayou/dev/figure/devtutorial-20.png) 
+
+
+
