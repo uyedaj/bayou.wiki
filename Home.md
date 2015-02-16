@@ -6,6 +6,6 @@ Basic usage
 
 [ffancova](ffancova)
 
-[bayou 2.0 beta version](bayouv2)
+[bayou- Development version tutorial](bayoudev)
 
 [Adding customized models](custommodels)
